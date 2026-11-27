@@ -1,0 +1,24 @@
+{
+  "name": "sooner",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A one-switch scanning keyboard with a small language model that runs in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "data": "node scripts/fetch-data.ts && node scripts/prepare.ts",
+    "train": "node scripts/train.ts",
+    "eval": "node scripts/eval.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.ts",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}

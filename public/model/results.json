@@ -1,0 +1,194 @@
+{
+ "model": {
+  "order": 8,
+  "contexts": 101835,
+  "entries": 156477,
+  "meta": {
+   "trainedOn": "AAC communications corpus, training split (Vertanen and Kristensson 2011), CC BY 4.0",
+   "trainMessages": 5019,
+   "trainChars": 118368,
+   "chosenBy": "lowest bits per character on the development split",
+   "ordersTried": [
+    {
+     "order": 3,
+     "devBpc": 2.4753
+    },
+    {
+     "order": 4,
+     "devBpc": 1.9287
+    },
+    {
+     "order": 5,
+     "devBpc": 1.7142
+    },
+    {
+     "order": 6,
+     "devBpc": 1.6287
+    },
+    {
+     "order": 7,
+     "devBpc": 1.5914
+    },
+    {
+     "order": 8,
+     "devBpc": 1.5705
+    }
+   ],
+   "freqOrder": " eotianhsrlyumdwcgpfkbv'jxzq",
+   "trainedAt": "2026-11-27T02:49:37.257Z"
+  },
+  "wordList": 62760
+ },
+ "sets": {
+  "dev": {
+   "messages": 557,
+   "bitsPerChar": 1.570543274682764,
+   "nextLetter": {
+    "top1": 0.6839502472650981,
+    "top3": 0.8486437884010191
+   },
+   "boards": [
+    {
+     "name": "alphabet",
+     "messages": 557,
+     "chars": 13346,
+     "steps": 70904,
+     "selections": 13346,
+     "wordPicks": 0,
+     "stepsPerChar": 5.312752884759479,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "frequency",
+     "messages": 557,
+     "chars": 13346,
+     "steps": 58205,
+     "selections": 13346,
+     "wordPicks": 0,
+     "stepsPerChar": 4.361231829761726,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner-letters",
+     "messages": 557,
+     "chars": 13346,
+     "steps": 37936,
+     "selections": 13346,
+     "wordPicks": 0,
+     "stepsPerChar": 2.842499625355912,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner",
+     "messages": 557,
+     "chars": 13346,
+     "steps": 25338,
+     "selections": 5666,
+     "wordPicks": 2868,
+     "stepsPerChar": 1.898546380938109,
+     "selectionsPerChar": 0.4245466806533793
+    }
+   ]
+  },
+  "test": {
+   "messages": 566,
+   "bitsPerChar": 1.605550568627218,
+   "nextLetter": {
+    "top1": 0.6754961456453994,
+    "top3": 0.8418894538297523
+   },
+   "boards": [
+    {
+     "name": "alphabet",
+     "messages": 566,
+     "chars": 12194,
+     "steps": 65396,
+     "selections": 12194,
+     "wordPicks": 0,
+     "stepsPerChar": 5.362965392816139,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "frequency",
+     "messages": 566,
+     "chars": 12194,
+     "steps": 53259,
+     "selections": 12194,
+     "wordPicks": 0,
+     "stepsPerChar": 4.367639822863704,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner-letters",
+     "messages": 566,
+     "chars": 12194,
+     "steps": 35149,
+     "selections": 12194,
+     "wordPicks": 0,
+     "stepsPerChar": 2.8824831884533375,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner",
+     "messages": 566,
+     "chars": 12194,
+     "steps": 23571,
+     "selections": 5200,
+     "wordPicks": 2656,
+     "stepsPerChar": 1.9329998359849105,
+     "selectionsPerChar": 0.42643923240938164
+    }
+   ]
+  },
+  "comm2": {
+   "messages": 1471,
+   "bitsPerChar": 1.9423633730090797,
+   "nextLetter": {
+    "top1": 0.614729165139632,
+    "top3": 0.7993842996408415
+   },
+   "boards": [
+    {
+     "name": "alphabet",
+     "messages": 1471,
+     "chars": 54572,
+     "steps": 291278,
+     "selections": 54572,
+     "wordPicks": 0,
+     "stepsPerChar": 5.337499083779227,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "frequency",
+     "messages": 1471,
+     "chars": 54572,
+     "steps": 237444,
+     "selections": 54572,
+     "wordPicks": 0,
+     "stepsPerChar": 4.351022502382174,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner-letters",
+     "messages": 1471,
+     "chars": 54572,
+     "steps": 168079,
+     "selections": 54572,
+     "wordPicks": 0,
+     "stepsPerChar": 3.0799494246133547,
+     "selectionsPerChar": 1
+    },
+    {
+     "name": "sooner",
+     "messages": 1471,
+     "chars": 54572,
+     "steps": 123608,
+     "selections": 25845,
+     "wordPicks": 10960,
+     "stepsPerChar": 2.265044345085392,
+     "selectionsPerChar": 0.473594517334897
+    }
+   ]
+  }
+ }
+}
