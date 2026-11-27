@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F4EEE3" />
+    <meta name="description" content="Sooner is a one-switch keyboard. A small language model that runs in your browser puts the next likely words and letters first, so each letter takes fewer switch steps." />
+    <title>Sooner - one-switch keyboard that guesses ahead</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the keyboard</a>
+    <header class="top" data-enter>
+      <a class="brand" href="#talk" aria-label="Sooner home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="var(--ink)" />
+          <rect x="7" y="7" width="8" height="8" rx="2.5" fill="var(--signal)" />
+          <rect x="17" y="7" width="8" height="8" rx="2.5" fill="var(--paper)" opacity=".35" />
+          <rect x="7" y="17" width="8" height="8" rx="2.5" fill="var(--paper)" opacity=".35" />
+          <rect x="17" y="17" width="8" height="8" rx="2.5" fill="var(--paper)" opacity=".35" />
+        </svg>
+        <span>Sooner</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <a role="tab" href="#talk" data-tab="talk">Talk</a>
+        <a role="tab" href="#race" data-tab="race">Race</a>
+        <a role="tab" href="#evidence" data-tab="evidence">Evidence</a>
+      </nav>
+      <p class="top-note"><span class="dot" aria-hidden="true"></span>Runs on this device. Nothing you type is sent anywhere.</p>
+    </header>
+
+    <main id="main">
+      <div class="loading" id="loading" role="status">
+        <div class="loading-card">
+          <div class="loading-bar"><span id="loading-fill"></span></div>
+          <p id="loading-text">Loading the language model</p>
+        </div>
+      </div>
+
+      <section id="view-talk" class="view" data-view="talk" hidden></section>
+      <section id="view-race" class="view" data-view="race" hidden></section>
+      <section id="view-evidence" class="view" data-view="evidence" hidden></section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

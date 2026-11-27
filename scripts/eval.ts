@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { CharLM } from "../src/engine/lm.ts";
 import { boards, nextLetterHits, scoreBoard } from "../src/engine/metrics.ts";
 import { makePredictor } from "../src/engine/predictor.ts";
+import { simulate } from "../src/engine/scan.ts";
 import { WordList } from "../src/engine/words.ts";
 
 const read = (p: string) => readFileSync(p, "utf8").split("\n").filter(Boolean);
@@ -23,7 +24,15 @@ for (const [name, msgs] of Object.entries(sets)) {
   const bpc = lm.bitsPerChar(msgs);
   const hits = nextLetterHits(lm, msgs);
   const scores = boards(freqOrder).map((b) => scoreBoard(b, msgs, b.wordSlots || b.letterSlots ? pred : null));
-  (results.sets as Record<string, unknown>)[name] = { messages: msgs.length, bitsPerChar: bpc, nextLetter: hits, boards: scores };
+  const cfgs = boards(freqOrder);
+  const notBetter = msgs.filter((m) => simulate(m, cfgs[3], pred).steps >= simulate(m, cfgs[0], null).steps);
+  (results.sets as Record<string, unknown>)[name] = {
+    messages: msgs.length,
+    bitsPerChar: bpc,
+    nextLetter: hits,
+    boards: scores,
+    soonerNotBetter: notBetter.length,
+  };
   console.log(`\n## ${name} (${msgs.length} messages, ${scores[0].chars} characters)`);
   console.log(`bits/char ${bpc.toFixed(3)}  next letter top-1 ${(hits.top1 * 100).toFixed(1)}%  top-3 ${(hits.top3 * 100).toFixed(1)}%`);
   console.log("| board | scan steps / char | selections / char | word picks |");
@@ -32,7 +41,7 @@ for (const [name, msgs] of Object.entries(sets)) {
     console.log(`| ${s.name} | ${s.stepsPerChar.toFixed(2)} | ${s.selectionsPerChar.toFixed(3)} | ${s.wordPicks} |`);
   const [alpha, freq, , sooner] = scores;
   console.log(
-    `sooner vs alphabet: ${((1 - sooner.steps / alpha.steps) * 100).toFixed(1)}% fewer steps; vs frequency: ${((1 - sooner.steps / freq.steps) * 100).toFixed(1)}% fewer`,
+    `not better on ${notBetter.length} messages; sooner vs alphabet: ${((1 - sooner.steps / alpha.steps) * 100).toFixed(1)}% fewer steps; vs frequency: ${((1 - sooner.steps / freq.steps) * 100).toFixed(1)}% fewer`,
   );
 }
 writeFileSync("public/model/results.json", JSON.stringify(results, null, 1));

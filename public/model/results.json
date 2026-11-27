@@ -88,7 +88,8 @@
      "stepsPerChar": 1.898546380938109,
      "selectionsPerChar": 0.4245466806533793
     }
-   ]
+   ],
+   "soonerNotBetter": 2
   },
   "test": {
    "messages": 566,
@@ -138,7 +139,8 @@
      "stepsPerChar": 1.9329998359849105,
      "selectionsPerChar": 0.42643923240938164
     }
-   ]
+   ],
+   "soonerNotBetter": 4
   },
   "comm2": {
    "messages": 1471,
@@ -188,7 +190,8 @@
      "stepsPerChar": 2.265044345085392,
      "selectionsPerChar": 0.473594517334897
     }
-   ]
+   ],
+   "soonerNotBetter": 0
   }
  }
 }
