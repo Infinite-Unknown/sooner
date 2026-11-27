@@ -113,3 +113,31 @@ test("own sentence: empty input shows an error", async ({ page }) => {
   await page.click(".race-own button");
   await expect(page.locator("[data-own-note]")).toHaveText("Type at least one letter to race.");
 });
+
+test("Esc pauses and resumes scanning", async ({ page }) => {
+  await page.goto("./?scan=120#talk");
+  await page.waitForSelector("html[data-ready=true]");
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-pause]")).toHaveText("Resume");
+  const a = await state(page);
+  await page.waitForTimeout(600);
+  const b = await state(page);
+  expect(b.steps).toBe(a.steps); // nothing moves while paused
+  await page.keyboard.press("Escape");
+  await expect(page.locator("[data-pause]")).toHaveText("Pause");
+});
+
+test("once loaded, the app keeps working with no network", async ({ page, context }) => {
+  await page.goto("./#race");
+  await page.waitForSelector("html[data-ready=true]");
+  await context.setOffline(true);
+  await page.evaluate(() => (window as any).__race.setTick(5));
+  await page.click("[data-next]");
+  await page.click("[data-start]");
+  await expect(page.locator("[data-verdict]")).toBeVisible({ timeout: 30_000 });
+  await page.click('[data-tab="evidence"]');
+  await page.click("[data-run]");
+  await expect(page.locator(".ev-status.is-ok")).toBeVisible({ timeout: 60_000 });
+  await context.setOffline(false);
+});
