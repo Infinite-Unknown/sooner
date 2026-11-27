@@ -1,0 +1,27 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+test-results/
+playwright-report/
+.chrome-profile/
+# raw downloads (fetched by npm run data)
+data/raw/
+data/comm2.txt
+# working notes, not part of the project
+BRIEF.md
+BUILD_LOG.md
+SUBMISSION.md
+SUBMIT_CHECKLIST.md
+POLISH.md
+PROJECT_STORY.md
+PITCH_NOTES.md
+COMPETITORS.md
+DESIGN.md
+assets/raw/
+assets/before/
+assets/MUSIC_LICENSE.md
+assets/demo-upload.mp4
+video/
