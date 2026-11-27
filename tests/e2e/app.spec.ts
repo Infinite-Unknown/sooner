@@ -35,6 +35,17 @@ function choose(s: TalkState, target: string): [number, number] {
 test("types a held-out message with one key, then speaks it", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // Keep the test silent: utterances still go through the browser's speech engine, at volume 0.
+  await page.addInitScript(() => {
+    const w = window as any;
+    w.__spoken = [];
+    const speak = speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.speak = (u: SpeechSynthesisUtterance) => {
+      u.volume = 0;
+      u.addEventListener("end", () => w.__spoken.push(u.text));
+      speak(u);
+    };
+  });
   await page.goto("./?scan=90#talk");
   await page.waitForSelector("html[data-ready=true]");
   const target = "i need pain medication";
@@ -72,6 +83,8 @@ test("types a held-out message with one key, then speaks it", async ({ page }) =
     await page.waitForTimeout(10);
   }
   await expect(page.locator("[data-said] li").first()).toHaveText(target);
+  // The speech engine received the message and finished speaking it.
+  await expect.poll(() => page.evaluate(() => (window as any).__spoken), { timeout: 15_000 }).toEqual([target]);
   await expect(page.locator("#view-talk .message-text")).toHaveClass(/is-empty/, { timeout: 5000 });
   expect(errors).toEqual([]);
 });

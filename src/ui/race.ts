@@ -132,7 +132,7 @@ export function mountRace(root: HTMLElement, m: Loaded) {
     <div class="race">
       <div class="race-head" data-enter>
         <h1>Same sentence. Same switch. <em>Count the steps.</em></h1>
-        <p class="lede">Both boards type a message the model never saw in training, one highlight step at a time, on the same clock. Every step shown here is a step the evaluation counts.</p>
+        <p class="lede">Both boards type a held-out message on the same clock, one highlight step at a time. Every step shown is a step the evaluation counts.</p>
       </div>
       <div class="race-bar" data-enter>
         <p class="race-sentence"><span class="chip">Held-out message</span><q data-sentence></q></p>
@@ -189,6 +189,7 @@ export function mountRace(root: HTMLElement, m: Loaded) {
   function stop() {
     cancelAnimationFrame(raf);
     running = false;
+    startBtn.disabled = false;
   }
 
   function finish() {
@@ -204,13 +205,15 @@ export function mountRace(root: HTMLElement, m: Loaded) {
     timeEl.textContent = `At a common scan speed of ${REAL_STEP_S} s per step, that is ${fmtTime(b * REAL_STEP_S)} instead of ${fmtTime(a * REAL_STEP_S)}.`;
     resultEl.hidden = false;
     startBtn.innerHTML = `${icon("rotate-ccw")}<span>Race again</span>`;
+    startBtn.disabled = false;
   }
 
   function start() {
     if (plain.finished || plain.i > 0) prepare(target);
     running = true;
     root.classList.add("is-racing");
-    startBtn.innerHTML = `${icon("pause")}<span>Racing</span>`;
+    startBtn.innerHTML = `${icon("play")}<span>Racing</span>`;
+    startBtn.disabled = true;
     let last = performance.now();
     const loop = (now: number) => {
       if (!running) return;

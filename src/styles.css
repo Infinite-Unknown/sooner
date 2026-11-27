@@ -42,6 +42,9 @@
 *::after {
   box-sizing: border-box;
 }
+[hidden] {
+  display: none !important;
+}
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -693,6 +696,7 @@ button {
   margin-bottom: var(--s5);
 }
 .race-head {
+  max-width: none;
   margin-bottom: var(--s4);
 }
 .race-head h1,
@@ -705,6 +709,9 @@ button {
 .race-head h1 em {
   font-style: normal;
   color: var(--signal-ink);
+}
+.race-head .lede {
+  max-width: none;
 }
 .lede {
   color: var(--ink-2);
